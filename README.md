@@ -4,7 +4,7 @@
 
 ## 音效来源
 
-采用 Mechvibes 社区基于 [@hayyoth-org](https://www.youtube.com/watch?v=WLih6RtW_hE) 视频提取的音效包（拆分为标准 WAV 放入 `sounds/`）：
+默认内置 `hayyoth` 音效包，采用 Mechvibes 社区基于 [@hayyoth-org](https://www.youtube.com/watch?v=WLih6RtW_hE) 视频提取的音效（`sounds/hayyoth/`）：
 - **Hayyoth's keyboard**: `key_main.wav` / `key_punct.wav` / `key_space.wav` / `key_mod.wav`
 - **Hayyoth's mouse**: `mouse_click.wav`
 
@@ -20,11 +20,24 @@ swiftc -O main.swift -o key-echo
 常用参数：
 
 ```bash
-./key-echo -v 0.7      # 调整音量 (0.0 - 1.0)
-./key-echo --no-mouse  # 仅键盘音效
-./key-echo --no-key    # 仅鼠标音效
-./key-echo --test      # 播放测试音效后退出
+./key-echo -l                  # 查看可用音效包
+./key-echo -p hayyoth          # 指定 sounds/ 下的音效包名称
+./key-echo -s ~/Desktop/pack   # 从自定义目录加载音效
+./key-echo -v 0.7              # 调整音量 (0.0 - 1.0)
+./key-echo --no-mouse          # 仅键盘音效
+./key-echo --no-key            # 仅鼠标音效
+./key-echo --test              # 播放测试音效后退出
 ```
+
+## 添加与切换音效包
+
+1. 在 `sounds/` 下新建一个目录（例如 `sounds/creamy/`），放入音频文件（支持 `wav` / `mp3` / `m4a` / `caf` / `aiff` / `ogg`，任意采样率与声道数会自动转换）：
+   - `key_main.*`（**必需**，字母/数字/主键，未提供其余按键音时也会自动回退到它）
+   - `key_punct.*`（可选，标点键）
+   - `key_space.*`（可选，空格与方向键）
+   - `key_mod.*`（可选，修饰键、回车、退格等）
+   - `mouse_click.*`（可选，未提供时默认沿用 `hayyoth/mouse_click`）
+2. 运行 `./key-echo -p creamy` 即可切换。
 
 ## 权限说明
 
