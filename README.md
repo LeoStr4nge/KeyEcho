@@ -6,7 +6,7 @@
 
 默认内置 `hayyoth` 音效包，采用 Mechvibes 社区基于 [@hayyoth-org](https://www.youtube.com/watch?v=WLih6RtW_hE) 视频提取的音效（`sounds/hayyoth/`）：
 - **Hayyoth's keyboard**: `key_main.wav` / `key_punct.wav` / `key_space.wav` / `key_mod.wav`
-- **Hayyoth's mouse**: `mouse_click.wav`
+- **Hayyoth's mouse**: `mouse_down.wav`（按下） / `mouse_up.wav`（抬起）
 
 ## 使用方法
 
@@ -36,7 +36,7 @@ swiftc -O main.swift -o key-echo
    - `key_punct.*`（可选，标点键）
    - `key_space.*`（可选，空格与方向键）
    - `key_mod.*`（可选，修饰键、回车、退格等）
-   - `mouse_click.*`（可选，未提供时默认沿用 `hayyoth/mouse_click`）
+   - `mouse_down.*` / `mouse_up.*`（可选，鼠标按下与抬起；也兼容单文件 `mouse_click.*`，若都不存在则默认沿用 `hayyoth` 鼠标音效）
 2. 运行 `./key-echo -p creamy` 即可切换。
 
 ## 权限说明

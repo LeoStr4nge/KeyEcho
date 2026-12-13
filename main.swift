@@ -31,9 +31,19 @@ final class SoundPlayer {
             }
         }
 
-        if let mouseURL = Self.findAudioFile(named: "mouse_click", in: soundsDir)
-            ?? fallbackDir.flatMap({ Self.findAudioFile(named: "mouse_click", in: $0) }) {
-            buffers["mouse_click"] = try Self.loadBuffer(from: mouseURL, targetFormat: mixerFormat)
+        let hasCustomMouse = Self.findAudioFile(named: "mouse_down", in: soundsDir) != nil
+            || Self.findAudioFile(named: "mouse_up", in: soundsDir) != nil
+            || Self.findAudioFile(named: "mouse_click", in: soundsDir) != nil
+        let mouseDir = hasCustomMouse ? soundsDir : fallbackDir
+
+        if let mouseDir {
+            if let downURL = Self.findAudioFile(named: "mouse_down", in: mouseDir)
+                ?? Self.findAudioFile(named: "mouse_click", in: mouseDir) {
+                buffers["mouse_down"] = try Self.loadBuffer(from: downURL, targetFormat: mixerFormat)
+            }
+            if let upURL = Self.findAudioFile(named: "mouse_up", in: mouseDir) {
+                buffers["mouse_up"] = try Self.loadBuffer(from: upURL, targetFormat: mixerFormat)
+            }
         }
 
         for _ in 0..<16 {
@@ -176,6 +186,9 @@ final class KeyEchoMonitor {
             mask |= (1 << CGEventType.leftMouseDown.rawValue)
             mask |= (1 << CGEventType.rightMouseDown.rawValue)
             mask |= (1 << CGEventType.otherMouseDown.rawValue)
+            mask |= (1 << CGEventType.leftMouseUp.rawValue)
+            mask |= (1 << CGEventType.rightMouseUp.rawValue)
+            mask |= (1 << CGEventType.otherMouseUp.rawValue)
         }
 
         let userInfo = Unmanaged.passUnretained(self).toOpaque()
@@ -248,7 +261,10 @@ final class KeyEchoMonitor {
             }
 
         case .leftMouseDown, .rightMouseDown, .otherMouseDown:
-            player.play("mouse_click")
+            player.play("mouse_down")
+
+        case .leftMouseUp, .rightMouseUp, .otherMouseUp:
+            player.play("mouse_up")
 
         default:
             break
@@ -437,8 +453,10 @@ do {
 if testMode {
     player.play("key_main")
     Thread.sleep(forTimeInterval: 0.22)
-    player.play("mouse_click")
-    Thread.sleep(forTimeInterval: 0.30)
+    player.play("mouse_down")
+    Thread.sleep(forTimeInterval: 0.14)
+    player.play("mouse_up")
+    Thread.sleep(forTimeInterval: 0.15)
     print("音效测试完成 (音效包: \(selected.label))。")
     exit(0)
 }
